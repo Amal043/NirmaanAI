@@ -128,7 +128,7 @@ export const DemoAccessModal: React.FC<DemoAccessModalProps> = ({
     <ModalWrapper
       isOpen={isOpen}
       onClose={onClose}
-      title="Payment Gateway Integration Coming in Final Phase — Activate Free Demo Access"
+      title="Online Billing Coming Soon — Activate Free Demo Access"
     >
       {submitted ? (
         <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-5 text-center">
@@ -169,7 +169,7 @@ export const DemoAccessModal: React.FC<DemoAccessModalProps> = ({
                 {selectedPlan.name} ({selectedPlan.price}
                 {selectedPlan.period})
               </span>{' '}
-              — Free Phase 1 Preview
+              — Free Interactive Demo
             </div>
           )}
 
@@ -307,12 +307,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-5 text-center">
           <Lock className="mx-auto h-9 w-9 text-[#10B981]" />
           <h3 className="mt-3 font-[Plus_Jakarta_Sans] text-base font-bold text-[#0A2E1F]">
-            Phase 1 Auth Shell Verified
+            Demo Access Verified
           </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-[#0A2E1F]/75">
-            Secure JWT &amp; OTP authentication connects in Phase 2. No
-            credentials were stored in your browser. You can explore the
-            workspace shell right now.
+            Full OTP &amp; JWT authentication is enabled for production
+            deployments. No credentials were stored in your browser. You can
+            explore the workspace right now.
           </p>
           <div className="mt-5 flex justify-center gap-3">
             <Link
@@ -416,8 +416,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
             submission to prevent backdated or off-site uploads.
           </p>
           <p>
-            <strong className="text-[#0A2E1F]">3. Phase 1 Preview Notice:</strong>{' '}
-            In this Phase 1 frontend preview, no personal data, phone numbers,
+            <strong className="text-[#0A2E1F]">3. Local Demo Privacy:</strong>{' '}
+            In this interactive demo mode, no personal data, phone numbers,
             or passwords are transmitted to external servers or stored in
             browser storage.
           </p>
@@ -439,9 +439,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ docType, onClose }) => {
           </p>
           <p>
             <strong className="text-[#0A2E1F]">3. Demo &amp; Billing Terms:</strong>{' '}
-            Phase 1 offers non-commercial demo access only. Payment gateway
-            processing and commercial SLAs will be activated in the final
-            release phase.
+            This interactive demo provides non-commercial evaluation access.
+            Online billing and commercial SLAs apply upon paid plan activation.
           </p>
         </div>
       )}

@@ -1242,7 +1242,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#059669] cursor-pointer"
                   >
                     <Camera className="h-4 w-4" />
-                    <span>Capture Live Progress (Phase 3)</span>
+                    <span>Capture Live Progress (Camera + AI)</span>
                   </button>
 
                   <button

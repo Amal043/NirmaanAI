@@ -55,7 +55,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} NirmaanAI Technologies. Built for Indian Construction Sites.</p>
-          <p>Phase 1 Preview • English &amp; Hindi AI Ready</p>
+          <p>AI Construction OS • English &amp; Hindi Ready</p>
         </div>
       </div>
     </footer>

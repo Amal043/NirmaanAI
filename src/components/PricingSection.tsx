@@ -108,7 +108,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             Plans tailored for every stakeholder on site.
           </h2>
           <p className="mt-3 text-base text-[#0A2E1F]/70">
-            Start with free demo access in Phase 1. No credit card or live
+            Start with free interactive demo access. No credit card or live
             billing required.
           </p>
 
