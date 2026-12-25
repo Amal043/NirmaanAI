@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import {
   CheckCircle2,
   MapPin,
@@ -57,6 +58,8 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
   onUpdateShopOrdersState,
   onVerifyOrderDelivery,
 }) => {
+  const { t } = useLanguage();
+  const mat = t.panels.materials;
   const [locationInput, setLocationInput] = useState(
     shopOrdersState.sitePinOrLocation,
   );
@@ -161,18 +164,17 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#059669]">
                 <Store className="h-3.5 w-3.5" />
-                Nearby Verified Dealers
+                {mat.nearbyShopsBadge}
               </span>
               <span className="rounded-full bg-[#0A2E1F]/5 px-2.5 py-0.5 text-[11px] font-semibold text-[#0A2E1F]">
                 Shop or Owner-Arranged Delivery • Fleet Coming Soon
               </span>
             </div>
             <h3 className="mt-2 font-[Plus_Jakarta_Sans] text-lg font-bold text-[#0A2E1F]">
-              Order Cement, Steel &amp; Site Materials Near Your Plot
+              {mat.nearbyShopsTitle}
             </h3>
             <p className="text-xs text-[#0A2E1F]/65">
-              Compare nearby dealer rates, place an online order with your site
-              address, and verify delivery on-site before updating stock.
+              {mat.nearbyShopsSubtitle}
             </p>
           </div>
 
@@ -196,7 +198,7 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
               type="submit"
               className="rounded-xl bg-[#0A2E1F] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#11422D] cursor-pointer"
             >
-              {locationSavedToast ? 'Updated!' : 'Set Location'}
+              {locationSavedToast ? '✓' : mat.setLocation}
             </button>
           </form>
         </div>
@@ -277,7 +279,7 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#059669] cursor-pointer"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
-                <span>Order Online</span>
+                <span>{mat.orderOnline}</span>
               </button>
             </div>
           ))}
@@ -290,7 +292,7 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2EBE6] pb-3.5">
             <div>
               <h3 className="font-[Plus_Jakarta_Sans] text-base font-bold text-[#0A2E1F]">
-                Site Material Orders &amp; Owner Verification
+                {mat.ordersTitle}
               </h3>
               <p className="text-xs text-[#0A2E1F]/65">
                 Click &quot;Verify Delivery on Site&quot; once the material
@@ -351,7 +353,7 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
                   {isVerified ? (
                     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#059669] border border-[#10B981]/30">
                       <CheckCircle2 className="h-4 w-4" />
-                      Delivery Verified
+                      {mat.verifiedBadge}
                     </span>
                   ) : (
                     <button
@@ -360,7 +362,7 @@ export const NearbyShopsSection: React.FC<NearbyShopsSectionProps> = ({
                       className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#059669] cursor-pointer"
                     >
                       <PackageCheck className="h-4 w-4" />
-                      <span>Verify Delivery on Site</span>
+                      <span>{mat.verifyDeliveryBtn}</span>
                     </button>
                   )}
                 </div>

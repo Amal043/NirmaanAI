@@ -10,20 +10,22 @@ import {
   ShieldCheck,
   Upload,
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { validateSafeLabel } from '../utils/validation';
-
-const CAPABILITY_STRIP = [
-  { label: '2D Naksha AI', icon: <Grid className="h-3.5 w-3.5 text-[#10B981]" /> },
-  { label: 'GPS-Locked Proof', icon: <MapPin className="h-3.5 w-3.5 text-[#10B981]" /> },
-  { label: 'Hindi Voice DPR', icon: <FileAudio2 className="h-3.5 w-3.5 text-[#10B981]" /> },
-  { label: 'Cement Guard', icon: <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" /> },
-  { label: 'Owner-Verified Orders', icon: <PackageCheck className="h-3.5 w-3.5 text-[#10B981]" /> },
-];
 
 export const HeroSection: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [siteInput, setSiteInput] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
+
+  const capabilityStrip = [
+    { label: t.hero.capNaksha, icon: <Grid className="h-3.5 w-3.5 text-[#10B981]" /> },
+    { label: t.hero.capGps, icon: <MapPin className="h-3.5 w-3.5 text-[#10B981]" /> },
+    { label: t.hero.capVoice, icon: <FileAudio2 className="h-3.5 w-3.5 text-[#10B981]" /> },
+    { label: t.hero.capCement, icon: <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" /> },
+    { label: t.hero.capOrders, icon: <PackageCheck className="h-3.5 w-3.5 text-[#10B981]" /> },
+  ];
 
   const handleLaunchSite = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,24 +50,23 @@ export const HeroSection: React.FC = () => {
       className="blueprint-grid-bg relative border-b border-[#E2EBE6]"
     >
       <div className="mx-auto max-w-4xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
-        {/* Honest Product Badge (No False Claims) */}
+        {/* Honest Product Badge */}
         <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-semibold text-[#059669]">
           <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
-          <span>Built for Indian Construction • English &amp; Hindi</span>
+          <span>{t.hero.badge}</span>
         </div>
 
         {/* Two-Tone Centered Headline */}
-        <h1 className="mt-6 font-[Plus_Jakarta_Sans] text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0A2E1F] sm:text-5xl lg:text-[3.75rem]">
-          Track your site daily
+        <h1 className="mt-6 font-[Plus_Jakarta_Sans] text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0A2E1F] sm:text-5xl lg:text-[3.75rem]">
+          {t.hero.headlineLine1}
           <span className="block text-[#10B981]">
-            without ever visiting it.
+            {t.hero.headlineLine2}
           </span>
         </h1>
 
-        {/* Clean Honest Subheadline (Zero Fake User Counts) */}
+        {/* Clean Honest Subheadline */}
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#0A2E1F]/70 sm:text-lg">
-          Built for Indian homeowners, NRIs, and contractors using NirmaanAI for
-          AI blueprint tracking, labor khata, and cement theft alerts.
+          {t.hero.subheadline}
         </p>
 
         {/* Interactive Command Input Bar */}
@@ -78,20 +79,20 @@ export const HeroSection: React.FC = () => {
             <input
               type="text"
               maxLength={60}
-              aria-label="Enter site name or drop 2D Naksha"
+              aria-label={t.hero.inputPlaceholder}
               value={siteInput}
               onChange={(e) => {
                 setSiteInput(e.target.value);
                 if (inputError) setInputError(null);
               }}
-              placeholder="Drop your 2D Naksha or enter site name..."
+              placeholder={t.hero.inputPlaceholder}
               className="w-full bg-transparent text-sm text-[#0A2E1F] placeholder-[#0A2E1F]/45 outline-none"
             />
             <button
               type="button"
               onClick={() => navigate('/dashboard?tab=blueprint')}
-              title="Open 2D Naksha Uploader"
-              aria-label="Open 2D Naksha Uploader"
+              title={t.hero.inputPlaceholder}
+              aria-label={t.hero.inputPlaceholder}
               className="rounded-lg p-1.5 text-[#0A2E1F]/55 transition-colors hover:bg-[#F7FAF8] hover:text-[#10B981] cursor-pointer"
             >
               <Upload className="h-4 w-4" />
@@ -102,7 +103,7 @@ export const HeroSection: React.FC = () => {
             type="submit"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#059669] cursor-pointer"
           >
-            <span>Launch Live Site</span>
+            <span>{t.hero.launchSite}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
@@ -120,27 +121,26 @@ export const HeroSection: React.FC = () => {
             onClick={() => navigate('/dashboard?tab=blueprint&sample=1')}
             className="rounded-full border border-[#E2EBE6] bg-white px-4 py-1.5 text-xs font-semibold text-[#0A2E1F]/80 transition-colors hover:border-[#10B981]/50 hover:text-[#0A2E1F] cursor-pointer"
           >
-            3BHK Villa Demo
+            {t.hero.pillDemo}
           </button>
           <button
             type="button"
             onClick={() => navigate('/dashboard?tab=materials')}
             className="rounded-full border border-[#E2EBE6] bg-white px-4 py-1.5 text-xs font-semibold text-[#0A2E1F]/80 transition-colors hover:border-[#10B981]/50 hover:text-[#0A2E1F] cursor-pointer"
           >
-            Test Theft Alert
+            {t.hero.pillTheft}
           </button>
           <button
             type="button"
             onClick={() => navigate('/dashboard?tab=labor')}
             className="rounded-full border border-[#E2EBE6] bg-white px-4 py-1.5 text-xs font-semibold text-[#0A2E1F]/80 transition-colors hover:border-[#10B981]/50 hover:text-[#0A2E1F] cursor-pointer"
           >
-            Labor Khata
+            {t.hero.pillLabor}
           </button>
         </div>
 
-        {/* Honest Feature Note (No Fabricated Metrics) */}
         <p className="mt-7 text-xs font-medium text-[#0A2E1F]/55">
-          Interactive Demo Workspace • No Credit Card Required
+          {t.hero.demoNote}
         </p>
       </div>
 
@@ -148,10 +148,10 @@ export const HeroSection: React.FC = () => {
       <div className="border-t border-[#E2EBE6] bg-white/90 py-5 backdrop-blur-xs">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[#0A2E1F]/50">
-            BUILT FOR INDIAN CONSTRUCTION
+            {t.hero.builtFor}
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-medium text-[#0A2E1F]/75">
-            {CAPABILITY_STRIP.map((item) => (
+            {capabilityStrip.map((item) => (
               <span key={item.label} className="inline-flex items-center gap-1.5">
                 {item.icon}
                 <span>{item.label}</span>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check, Sparkles } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { AudienceType } from '../utils/demoStorage';
 
 export interface PricingPlan {
@@ -14,76 +15,6 @@ export interface PricingPlan {
   audience: AudienceType;
 }
 
-const HOMEOWNER_PLANS: PricingPlan[] = [
-  {
-    id: 'homeowner-basic',
-    name: 'Basic',
-    price: '₹1,499',
-    period: '/mo',
-    description: 'Ideal for single-home renovations or independent floor builds.',
-    audience: 'homeowners',
-    features: [
-      '1 Active Construction Site',
-      'Tap-and-Capture 2D Blueprint Tracking',
-      'GPS-Locked Daily Photo Timeline',
-      'WhatsApp & PDF Daily Progress Reports',
-      'Up to 3 Family / Supervisor Logins',
-    ],
-  },
-  {
-    id: 'homeowner-pro',
-    name: 'Pro AI Guard',
-    price: '₹2,999',
-    period: '/mo',
-    description: 'Complete protection for NRIs & homeowners building ground-up.',
-    highlight: true,
-    badge: 'Unlimited Site Users',
-    audience: 'homeowners',
-    features: [
-      'Unlimited Site Users (Family, Architect, Supervisor)',
-      'AI Material & Cement Theft Mismatch Alerts',
-      '15-Sec Hindi/English Voice-to-Report AI',
-      'Labor Attendance & Thekedar Advance Khata',
-      'Priority NRI Timezone Support',
-    ],
-  },
-];
-
-const CONTRACTOR_PLANS: PricingPlan[] = [
-  {
-    id: 'contractor-starter',
-    name: 'Starter',
-    price: '₹999',
-    period: '/mo',
-    description: 'Built for independent contractors & boutique architectural studios.',
-    audience: 'contractors',
-    features: [
-      'Up to 2 Active Client Sites',
-      'Branded Client Progress Reports (PDF)',
-      'Morning Group-Photo Attendance & Dihadi Payroll',
-      'Challan & Material Inward Ledger',
-      'Standard 2D Blueprint Tagging',
-    ],
-  },
-  {
-    id: 'contractor-pro',
-    name: 'Multi-Site Pro',
-    price: '₹2,499',
-    period: '/mo',
-    description: 'Scale across multiple residential & commercial sites effortlessly.',
-    highlight: true,
-    badge: 'Most Popular for Teams',
-    audience: 'contractors',
-    features: [
-      'Up to 10 Active Sites & Unlimited Supervisors',
-      'AI Blueprint Color-Coding & Delay Forecasting',
-      'Cross-Site Cement & Steel Variance Alerts',
-      'Sub-Contractor (Thekedar) Khata & Billing',
-      'Dedicated Onboarding & Hindi/English Support',
-    ],
-  },
-];
-
 interface PricingSectionProps {
   audience: AudienceType;
   onAudienceChange: (audience: AudienceType) => void;
@@ -95,21 +26,31 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   onAudienceChange,
   onSelectPlan,
 }) => {
-  const plans = audience === 'homeowners' ? HOMEOWNER_PLANS : CONTRACTOR_PLANS;
+  const { t } = useLanguage();
+
+  const rawPlans =
+    audience === 'homeowners'
+      ? t.pricing.homeownerPlans
+      : t.pricing.contractorPlans;
+
+  const plans: PricingPlan[] = rawPlans.map((p, idx) => ({
+    ...p,
+    highlight: idx === 1,
+    audience,
+  }));
 
   return (
     <section id="pricing" className="bg-[#F7FAF8] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full border border-[#E2EBE6] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#11422D]">
-            Transparent Pricing
+            {t.pricing.badge}
           </span>
           <h2 className="mt-3 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-[#0A2E1F] sm:text-4xl">
-            Plans tailored for every stakeholder on site.
+            {t.pricing.title}
           </h2>
           <p className="mt-3 text-base text-[#0A2E1F]/70">
-            Start with free interactive demo access. No credit card or live
-            billing required.
+            {t.pricing.subtitle}
           </p>
 
           {/* Audience Toggle */}
@@ -129,7 +70,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   : 'text-[#0A2E1F]/75 hover:text-[#0A2E1F]'
               }`}
             >
-              For Homeowners &amp; NRIs
+              {t.pricing.tabHomeowners}
             </button>
             <button
               type="button"
@@ -142,7 +83,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   : 'text-[#0A2E1F]/75 hover:text-[#0A2E1F]'
               }`}
             >
-              For Contractors &amp; Architects
+              {t.pricing.tabContractors}
             </button>
           </div>
         </div>
@@ -224,7 +165,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     : 'border border-[#0A2E1F] bg-[#0A2E1F] text-white hover:bg-[#11422D]'
                 }`}
               >
-                Activate Free Demo Access
+                {t.pricing.cta}
               </button>
             </div>
           ))}

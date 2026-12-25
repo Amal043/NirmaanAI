@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import {
   Camera,
   CheckCircle2,
@@ -39,6 +40,8 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
   laborState,
   onUpdateLaborState,
 }) => {
+  const { t } = useLanguage();
+  const lab = t.panels.labor;
   // Morning Group Photo Modal
   const [photoModalOpen, setPhotoModalOpen] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -213,7 +216,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#E2EBE6] bg-[#0A2E1F] p-5 text-white arch-shadow">
           <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
-            Workers Present Today
+            {lab.workersPresent}
           </p>
           <p className="mt-2 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-[#10B981]">
             {totalWorkers}
@@ -225,7 +228,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
 
         <div className="rounded-2xl border border-[#E2EBE6] bg-white p-5 arch-shadow">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#0A2E1F]/60">
-            Today&apos;s Wage Burn
+            {lab.todayBurn}
           </p>
           <p className="mt-2 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-[#0A2E1F]">
             ₹{todayWageBurn.toLocaleString('en-IN')}
@@ -237,7 +240,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
 
         <div className="rounded-2xl border border-[#E2EBE6] bg-white p-5 arch-shadow">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#0A2E1F]/60">
-            Weekly Payroll (6 Days)
+            {lab.weeklyPayroll}
           </p>
           <p className="mt-2 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-[#0A2E1F]">
             ₹{weeklyPayrollEstimate.toLocaleString('en-IN')}
@@ -249,7 +252,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
 
         <div className="rounded-2xl border border-[#E2EBE6] bg-white p-5 arch-shadow">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#0A2E1F]/60">
-            Net Payable Balance
+            {lab.netPayable}
           </p>
           <p
             className={`mt-2 font-[Plus_Jakarta_Sans] text-3xl font-extrabold ${
@@ -269,11 +272,10 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2EBE6] pb-4">
           <div>
             <h2 className="font-[Plus_Jakarta_Sans] text-lg font-bold text-[#0A2E1F]">
-              Morning Attendance &amp; Dihadi Payroll
+              {lab.attendanceTitle}
             </h2>
             <p className="text-xs text-[#0A2E1F]/65">
-              Adjust worker headcount or daily wage rates. Capture a morning
-              group photo for IST proof.
+              {lab.attendanceSubtitle}
             </p>
           </div>
 
@@ -291,7 +293,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
               className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#059669] cursor-pointer"
             >
               <Camera className="h-4 w-4" />
-              <span>Snap Morning Group Photo</span>
+              <span>{lab.snapGroupPhoto}</span>
             </button>
           </div>
         </div>
@@ -352,7 +354,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="rounded-2xl border border-[#E2EBE6] bg-white p-5 sm:p-6 lg:col-span-5 arch-shadow">
           <h3 className="font-[Plus_Jakarta_Sans] text-base font-bold text-[#0A2E1F]">
-            Log Thekedar Advance (Khata)
+            {lab.logAdvanceTitle}
           </h3>
           <p className="mt-1 text-xs text-[#0A2E1F]/65">
             Record cash or UPI advances paid to your contractor against weekly
@@ -455,7 +457,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0A2E1F] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#11422D] cursor-pointer"
             >
               <Plus className="h-4 w-4 text-[#10B981]" />
-              <span>Add Advance Entry</span>
+              <span>{lab.addAdvanceBtn}</span>
             </button>
           </form>
         </div>
@@ -463,7 +465,7 @@ export const LaborPayrollPanel: React.FC<LaborPayrollPanelProps> = ({
         <div className="rounded-2xl border border-[#E2EBE6] bg-white p-5 sm:p-6 lg:col-span-7 arch-shadow">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2EBE6] pb-3.5">
             <h3 className="font-[Plus_Jakarta_Sans] text-base font-bold text-[#0A2E1F]">
-              Contractor Advance Khata Ledger
+              {lab.khataLedgerTitle}
             </h3>
             <span className="text-xs font-semibold text-[#0A2E1F]/70">
               Earned: ₹{weeklyPayrollEstimate.toLocaleString('en-IN')} • Paid: ₹

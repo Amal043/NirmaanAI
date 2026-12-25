@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import {
   Check,
   Copy,
@@ -76,6 +77,8 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
   dprHistory,
   onSaveDpr,
 }) => {
+  const { t } = useLanguage();
+  const rep = t.panels.reports;
   const [speechLang, setSpeechLang] = useState<'en-IN' | 'hi-IN'>('hi-IN');
   const [isRecording, setIsRecording] = useState(false);
   const [speechError, setSpeechError] = useState<string | null>(null);
@@ -289,11 +292,10 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2EBE6] pb-4">
           <div>
             <h2 className="font-[Plus_Jakarta_Sans] text-lg font-bold text-[#0A2E1F]">
-              Zero-Typing Voice-to-DPR Studio
+              {rep.studioTitle}
             </h2>
             <p className="text-xs text-[#0A2E1F]/65">
-              Speak a 15-second Hindi, Hinglish, or English update—NirmaanAI
-              merges blueprint, stock, and labor metrics automatically.
+              {rep.studioSubtitle}
             </p>
           </div>
 
@@ -322,12 +324,12 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
               {isRecording ? (
                 <>
                   <MicOff className="h-4 w-4" />
-                  <span>Stop Recording</span>
+                  <span>{rep.stopBtn}</span>
                 </>
               ) : (
                 <>
                   <Mic className="h-4 w-4" />
-                  <span>Record 15-Sec Site Voice Note</span>
+                  <span>{rep.recordBtn}</span>
                 </>
               )}
             </button>
@@ -338,7 +340,7 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2EBE6] bg-[#F7FAF8] px-3.5 py-2 text-xs font-semibold text-[#0A2E1F] hover:bg-white cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#10B981]" />
-              <span>Load Sample Hinglish Voice Note (Investor Demo)</span>
+              <span>{rep.sampleBtn}</span>
             </button>
           </div>
         </div>
@@ -366,7 +368,7 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
                 htmlFor="voice-transcript"
                 className="text-xs font-semibold text-[#0A2E1F]"
               >
-                Supervisor Voice Transcript (Editable)
+                {rep.transcriptLabel}
               </label>
               <span className="text-[11px] text-[#0A2E1F]/55">
                 {transcript.length}/600 chars
@@ -389,7 +391,7 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
               className="inline-flex items-center gap-2 rounded-xl bg-[#0A2E1F] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#11422D] cursor-pointer"
             >
               <FileText className="h-4 w-4 text-[#10B981]" />
-              <span>Generate Verified DPR</span>
+              <span>{rep.generateBtn}</span>
             </button>
           </div>
         </form>
@@ -417,12 +419,12 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
                 {copiedToast ? (
                   <>
                     <Check className="h-4 w-4" />
-                    <span>Copied!</span>
+                    <span>{rep.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-4 w-4" />
-                    <span>Copy WhatsApp Summary</span>
+                    <span>{rep.copyWhatsapp}</span>
                   </>
                 )}
               </button>
@@ -433,7 +435,7 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2EBE6] bg-[#F7FAF8] px-4 py-2.5 text-xs font-semibold text-[#0A2E1F] hover:bg-white cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
-                <span>Print / Save as PDF</span>
+                <span>{rep.printPdf}</span>
               </button>
             </div>
           </div>
@@ -525,7 +527,7 @@ export const DailyReportsPanel: React.FC<DailyReportsPanelProps> = ({
       {dprHistory.length > 0 && (
         <div className="no-print rounded-2xl border border-[#E2EBE6] bg-white p-5 sm:p-6 arch-shadow">
           <h3 className="font-[Plus_Jakarta_Sans] text-base font-bold text-[#0A2E1F]">
-            Generated DPR Archive ({dprHistory.length})
+            {rep.archiveTitle} ({dprHistory.length})
           </h3>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {dprHistory.map((item) => (

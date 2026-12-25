@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import {
   Camera,
   Check,
@@ -121,6 +122,8 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
   projectState,
   onUpdateProjectState,
 }) => {
+  const { t } = useLanguage();
+  const bp = t.panels.blueprint;
   const [canvasMode, setCanvasMode] = useState<'inspect' | 'draw'>('inspect');
   const [customImageUrl, setCustomImageUrl] = useState<string | null>(null);
   const [customImageBase64, setCustomImageBase64] = useState<{
@@ -563,7 +566,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <div className="rounded-xl border border-[#E2EBE6] bg-white p-4 arch-shadow">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0A2E1F]/60">
-            Total Zones
+            {bp.totalZones}
           </p>
           <p className="mt-1 font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-[#0A2E1F]">
             {totalZones}
@@ -572,7 +575,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
 
         <div className="rounded-xl border border-[#E2EBE6] bg-white p-4 arch-shadow">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0A2E1F]/60">
-            Mapped Area
+            {bp.mappedArea}
           </p>
           <p className="mt-1 font-[Plus_Jakarta_Sans] text-lg font-extrabold text-[#0A2E1F]">
             {totalZones > 0
@@ -583,7 +586,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
 
         <div className="rounded-xl border border-[#E2EBE6] bg-[#0A2E1F] p-4 text-white arch-shadow">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-white/70">
-            Site Completion
+            {bp.siteCompletion}
           </p>
           <p className="mt-1 font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-[#10B981]">
             {overallCompletion}%
@@ -592,7 +595,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
 
         <div className="rounded-xl border border-[#E2EBE6] bg-white p-4 arch-shadow">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#059669]">
-            Completed
+            {bp.completed}
           </p>
           <p className="mt-1 font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-[#10B981]">
             {completedCount}
@@ -601,7 +604,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
 
         <div className="rounded-xl border border-[#E2EBE6] bg-white p-4 arch-shadow">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">
-            In Progress
+            {bp.inProgress}
           </p>
           <p className="mt-1 font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-[#F59E0B]">
             {inProgressCount}
@@ -610,7 +613,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
 
         <div className="rounded-xl border border-[#E2EBE6] bg-white p-4 arch-shadow">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#DC2626]">
-            Alerts
+            {bp.alerts}
           </p>
           <p className="mt-1 font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-[#EF4444]">
             {delayedCount}
@@ -634,7 +637,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
             className="inline-flex items-center gap-2 rounded-xl border border-[#E2EBE6] bg-[#F7FAF8] px-3.5 py-2 text-xs font-semibold text-[#0A2E1F] transition-colors hover:border-[#0A2E1F]/30 hover:bg-white cursor-pointer"
           >
             <Upload className="h-4 w-4 text-[#10B981]" />
-            <span>Upload 2D Map / Naksha</span>
+            <span>{bp.uploadMap}</span>
           </button>
 
           <button
@@ -643,7 +646,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
             className="inline-flex items-center gap-2 rounded-xl bg-[#0A2E1F] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#11422D] cursor-pointer"
           >
             <Sparkles className="h-4 w-4 text-[#10B981]" />
-            <span>Load Sample 3BHK</span>
+            <span>{bp.loadSample}</span>
           </button>
 
           {hasBlueprintVisual && (
@@ -656,9 +659,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 <span>
-                  {isDetectingZones
-                    ? 'AI Detecting...'
-                    : 'AI Auto-Detect Rooms'}
+                  {isDetectingZones ? bp.aiDetecting : bp.aiDetect}
                 </span>
               </button>
 
@@ -668,7 +669,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2EBE6] bg-white px-3.5 py-2 text-xs font-semibold text-[#0A2E1F] hover:bg-[#F7FAF8] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 text-[#10B981]" />
-                <span>Add Zone</span>
+                <span>{bp.addZone}</span>
               </button>
             </>
           )}
@@ -710,7 +711,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
               }`}
             >
               <Eye className="h-3.5 w-3.5 text-[#10B981]" />
-              <span>Inspect</span>
+              <span>{bp.inspectMode}</span>
             </button>
             <button
               type="button"
@@ -723,7 +724,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
               }`}
             >
               <PencilRuler className="h-3.5 w-3.5" />
-              <span>Draw Zone</span>
+              <span>{bp.drawMode}</span>
             </button>
           </div>
         </div>
@@ -939,7 +940,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
           <div className="rounded-2xl border border-[#E2EBE6] bg-white p-5 arch-shadow">
             <div className="flex items-center justify-between border-b border-[#E2EBE6] pb-3.5">
               <h2 className="font-[Plus_Jakarta_Sans] text-base font-bold text-[#0A2E1F]">
-                Zone Inspector
+                {bp.inspectorTitle}
               </h2>
               {selectedZone && (
                 <span
@@ -1242,7 +1243,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#059669] cursor-pointer"
                   >
                     <Camera className="h-4 w-4" />
-                    <span>Capture Live Progress (Camera + AI)</span>
+                    <span>{bp.captureProgress}</span>
                   </button>
 
                   <button
@@ -1251,7 +1252,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#0A2E1F]/20 bg-[#F7FAF8] px-4 py-2.5 text-xs font-semibold text-[#0A2E1F] transition-colors hover:bg-white cursor-pointer"
                   >
                     <Film className="h-4 w-4 text-[#10B981]" />
-                    <span>Watch Room Time-Lapse</span>
+                    <span>{bp.watchTimelapse}</span>
                   </button>
 
                   <button
@@ -1260,7 +1261,7 @@ export const BlueprintStudio: React.FC<BlueprintStudioProps> = ({
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#EF4444]/25 bg-[#EF4444]/5 px-4 py-2.5 text-xs font-semibold text-[#DC2626] transition-colors hover:bg-[#EF4444]/10 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    <span>Delete Zone</span>
+                    <span>{bp.deleteZone}</span>
                   </button>
                 </div>
               </div>
