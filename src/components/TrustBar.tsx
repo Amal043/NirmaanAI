@@ -2,31 +2,31 @@ import React from 'react';
 
 const METRICS = [
   {
-    value: '90%',
-    label: 'Fewer Site Visits',
-    detail: 'Monitor every slab, wall, and finishing stage remotely.',
+    value: '2D AI',
+    label: 'Blueprint Room Tracking',
+    detail: 'Upload any Naksha and track every room in Sq. Ft, Sq. m, Gaj, or Hectare.',
   },
   {
-    value: '20–30%',
-    label: 'Material Leakage Stopped',
-    detail: 'Automated challan-to-consumption reconciliation.',
+    value: '25%+',
+    label: 'Leakage Threshold Guard',
+    detail: 'Automated challan-to-consumption alerts when cement usage spikes.',
   },
   {
     value: '100%',
     label: 'GPS-Locked Live Proof',
-    detail: 'Tamper-evident site photos with timestamp & coordinates.',
+    detail: 'Tamper-evident site photos with IST timestamp, SHA-256 hash & coordinates.',
   },
   {
-    value: '24/7',
-    label: 'AI Blueprint Verification',
-    detail: 'Instant Green / Amber / Red room status updates.',
+    value: '15s',
+    label: 'Hindi & English Voice DPR',
+    detail: 'Speak a short site update and generate a WhatsApp & PDF report instantly.',
   },
 ];
 
 export const TrustBar: React.FC = () => {
   return (
     <section
-      aria-label="Key Impact Metrics"
+      aria-label="Core Platform Highlights"
       className="bg-[#0A2E1F] py-12 text-white sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -197,3 +197,17 @@ export function validateVoiceTranscript(raw: string): {
   }
   return { sanitized: trimmed, error: null };
 }
+
+export function validateAddress(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) {
+    return 'Site delivery address is required.';
+  }
+  if (value.length < 6 || value.length > 140) {
+    return 'Delivery address must be between 6 and 140 characters.';
+  }
+  if (containsUnsafeMarkup(value)) {
+    return 'Invalid characters detected in delivery address.';
+  }
+  return null;
+}

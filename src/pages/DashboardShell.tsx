@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +21,7 @@ import { LaborPayrollPanel } from '../components/labor/LaborPayrollPanel';
 import { DailyReportsPanel } from '../components/reports/DailyReportsPanel';
 import {
   BlueprintProjectState,
+  ChallanLogEntry,
   computeCementMismatch,
   DprReportEntry,
   getBlueprintState,
@@ -28,16 +29,22 @@ import {
   getDprHistory,
   getLaborState,
   getMaterialState,
+  getShopOrdersState,
   getWorkspaceRole,
   INITIAL_LABOR_STATE,
   INITIAL_MATERIAL_STATE,
+  INITIAL_SHOP_ORDERS_STATE,
   LaborPayrollState,
+  MaterialOrderEntry,
   MaterialStockState,
+  SAMPLE_3BHK_ZONES,
   saveBlueprintState,
   saveDprHistory,
   saveLaborState,
   saveMaterialState,
+  saveShopOrdersState,
   saveWorkspaceRole,
+  SiteShopOrdersState,
   WorkspaceRoleMode,
 } from '../utils/demoStorage';
 
@@ -100,14 +107,37 @@ const INITIAL_BLUEPRINT_STATE: BlueprintProjectState = {
 };
 
 export const DashboardShell: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<NavTabId>('overview');
+  const [searchParams] = useSearchParams();
+  const initialTabParam = searchParams.get('tab');
+  const initialTab: NavTabId =
+    initialTabParam === 'blueprint' ||
+    initialTabParam === 'materials' ||
+    initialTabParam === 'labor' ||
+    initialTabParam === 'reports'
+      ? initialTabParam
+      : 'overview';
+  const loadSampleFromQuery = searchParams.get('sample') === '1';
+
+  const [activeTab, setActiveTab] = useState<NavTabId>(initialTab);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const [workspaceRole, setWorkspaceRole] = useState<WorkspaceRoleMode>(() =>
     getWorkspaceRole(),
   );
   const [blueprintState, setBlueprintState] = useState<BlueprintProjectState>(
-    () => getBlueprintState() ?? INITIAL_BLUEPRINT_STATE,
+    () => {
+      if (loadSampleFromQuery) {
+        const sampleState: BlueprintProjectState = {
+          mode: 'sample',
+          unit: 'sqft',
+          zones: SAMPLE_3BHK_ZONES,
+          updatedAt: new Date().toISOString(),
+        };
+        saveBlueprintState(sampleState);
+        return sampleState;
+      }
+      return getBlueprintState() ?? INITIAL_BLUEPRINT_STATE;
+    },
   );
   const [materialState, setMaterialState] = useState<MaterialStockState>(
     () => getMaterialState() ?? INITIAL_MATERIAL_STATE,
@@ -117,6 +147,9 @@ export const DashboardShell: React.FC = () => {
   );
   const [dprHistory, setDprHistory] = useState<DprReportEntry[]>(() =>
     getDprHistory(),
+  );
+  const [shopOrdersState, setShopOrdersState] = useState<SiteShopOrdersState>(
+    () => getShopOrdersState() ?? INITIAL_SHOP_ORDERS_STATE,
   );
 
   const demoSession = getDemoSession();
@@ -145,6 +178,55 @@ export const DashboardShell: React.FC = () => {
     const next = [entry, ...dprHistory].slice(0, 20);
     setDprHistory(next);
     saveDprHistory(next);
+  };
+
+  const handleUpdateShopOrdersState = (next: SiteShopOrdersState) => {
+    setShopOrdersState(next);
+    saveShopOrdersState(next);
+  };
+
+  const handleVerifyOrderDelivery = (order: MaterialOrderEntry) => {
+    const verifiedAtIst =
+      new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date()) + ' IST';
+
+    const nextOrders = shopOrdersState.orders.map((o) =>
+      o.id === order.id
+        ? { ...o, status: 'verified' as const, verifiedAtIst }
+        : o,
+    );
+    handleUpdateShopOrdersState({
+      ...shopOrdersState,
+      orders: nextOrders,
+      updatedAt: new Date().toISOString(),
+    });
+
+    const nextItems = materialState.items.map((item) =>
+      item.id === order.materialId
+        ? { ...item, receivedToday: item.receivedToday + order.quantity }
+        : item,
+    );
+    const verifiedChallan: ChallanLogEntry = {
+      id: `ch-ord-${Date.now()}`,
+      materialId: order.materialId,
+      materialName: order.materialName,
+      supplierName: `${order.shopName} (Online Order)`,
+      quantity: order.quantity,
+      unit: order.unit,
+      loggedAtIst: verifiedAtIst,
+      hasChallanPhoto: true,
+    };
+    handleUpdateMaterialState({
+      items: nextItems,
+      challans: [verifiedChallan, ...materialState.challans].slice(0, 30),
+      updatedAt: new Date().toISOString(),
+    });
   };
 
   const zones = blueprintState.zones;
@@ -370,7 +452,10 @@ export const DashboardShell: React.FC = () => {
             <MaterialStockPanel
               materialState={materialState}
               zones={zones}
+              shopOrdersState={shopOrdersState}
               onUpdateMaterialState={handleUpdateMaterialState}
+              onUpdateShopOrdersState={handleUpdateShopOrdersState}
+              onVerifyOrderDelivery={handleVerifyOrderDelivery}
             />
           ) : activeTab === 'labor' ? (
             <LaborPayrollPanel

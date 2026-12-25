@@ -658,3 +658,161 @@ export function getDprHistory(): DprReportEntry[] {
     return [];
   }
 }
+
+// ==========================================
+// Nearby Material Shops & Owner-Verified Orders
+// ==========================================
+
+export type DeliveryArrangement = 'shop-arranged' | 'owner-arranged';
+
+export interface NearbyShop {
+  id: string;
+  name: string;
+  area: string;
+  distanceKm: number;
+  materialId: MaterialId;
+  materialName: string;
+  brandLabel: string;
+  unit: string;
+  priceInr: number;
+  rating: string;
+  supportsShopDelivery: boolean;
+}
+
+export interface MaterialOrderEntry {
+  id: string;
+  shopId: string;
+  shopName: string;
+  materialId: MaterialId;
+  materialName: string;
+  quantity: number;
+  unit: string;
+  totalEstimateInr: number;
+  deliveryAddress: string;
+  deliveryArrangement: DeliveryArrangement;
+  status: 'pending-verification' | 'verified';
+  orderedAtIst: string;
+  verifiedAtIst?: string;
+}
+
+export interface SiteShopOrdersState {
+  sitePinOrLocation: string;
+  defaultAddress: string;
+  orders: MaterialOrderEntry[];
+  updatedAt: string;
+}
+
+export const NEARBY_SHOPS_CATALOG: NearbyShop[] = [
+  {
+    id: 'shop-balaji-cement',
+    name: 'Shree Balaji Cement & Steel',
+    area: 'Indiranagar 100ft Rd',
+    distanceKm: 1.8,
+    materialId: 'cement',
+    materialName: 'Cement (50kg Bags)',
+    brandLabel: 'UltraTech OPC 53',
+    unit: 'Bags',
+    priceInr: 395,
+    rating: '4.8',
+    supportsShopDelivery: true,
+  },
+  {
+    id: 'shop-mahavir-tmt',
+    name: 'Mahavir TMT & Structural Depot',
+    area: 'Domlur Ring Road',
+    distanceKm: 3.1,
+    materialId: 'steel',
+    materialName: 'TMT Steel',
+    brandLabel: 'Tata Tiscon Fe 550D',
+    unit: 'kg',
+    priceInr: 68,
+    rating: '4.7',
+    supportsShopDelivery: true,
+  },
+  {
+    id: 'shop-narmada-agg',
+    name: 'Narmada Sand & Brick Yard',
+    area: 'KR Puram Yard',
+    distanceKm: 4.5,
+    materialId: 'sand',
+    materialName: 'River Sand',
+    brandLabel: 'Washed M-Sand / River',
+    unit: 'cft',
+    priceInr: 62,
+    rating: '4.6',
+    supportsShopDelivery: true,
+  },
+  {
+    id: 'shop-kisan-bricks',
+    name: 'Kisan Kiln & Red Bricks',
+    area: 'Whitefield Main Rd',
+    distanceKm: 5.2,
+    materialId: 'bricks',
+    materialName: 'Red Bricks',
+    brandLabel: 'Class-A Kiln Fired',
+    unit: 'Nos',
+    priceInr: 9,
+    rating: '4.5',
+    supportsShopDelivery: false,
+  },
+  {
+    id: 'shop-somany-tiles',
+    name: 'Royal Ceramic & Tile Studio',
+    area: 'HSR Layout Sector 2',
+    distanceKm: 3.8,
+    materialId: 'tiles',
+    materialName: 'Floor Tiles',
+    brandLabel: 'Vitrified 2×2 Matte',
+    unit: 'Boxes',
+    priceInr: 640,
+    rating: '4.8',
+    supportsShopDelivery: true,
+  },
+];
+
+export const INITIAL_SHOP_ORDERS_STATE: SiteShopOrdersState = {
+  sitePinOrLocation: '560038 • Indiranagar, Bengaluru',
+  defaultAddress: 'Plot 42, 12th Main, Indiranagar, Bengaluru 560038',
+  orders: [],
+  updatedAt: new Date().toISOString(),
+};
+
+const ORDERS_STORAGE_KEY = 'nirmaan_shop_orders_v1';
+
+export function saveShopOrdersState(state: SiteShopOrdersState): void {
+  try {
+    const safePayload: SiteShopOrdersState = {
+      sitePinOrLocation: state.sitePinOrLocation.slice(0, 80),
+      defaultAddress: state.defaultAddress.slice(0, 140),
+      orders: state.orders.slice(0, 30),
+      updatedAt: state.updatedAt,
+    };
+    window.localStorage.setItem(
+      ORDERS_STORAGE_KEY,
+      JSON.stringify(safePayload),
+    );
+  } catch {
+    // Ignore storage errors gracefully
+  }
+}
+
+export function getShopOrdersState(): SiteShopOrdersState | null {
+  try {
+    const raw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) return null;
+    const candidate = parsed as Record<string, unknown>;
+    if (
+      typeof candidate.sitePinOrLocation === 'string' &&
+      typeof candidate.defaultAddress === 'string' &&
+      Array.isArray(candidate.orders) &&
+      typeof candidate.updatedAt === 'string'
+    ) {
+      return candidate as unknown as SiteShopOrdersState;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}

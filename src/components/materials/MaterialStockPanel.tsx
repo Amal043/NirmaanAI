@@ -18,8 +18,11 @@ import {
   computeCementMismatch,
   MaterialId,
   MaterialItem,
+  MaterialOrderEntry,
   MaterialStockState,
+  SiteShopOrdersState,
 } from '../../utils/demoStorage';
+import { NearbyShopsSection } from './NearbyShopsSection';
 import {
   validateBlueprintFile,
   validatePositiveNumber,
@@ -29,7 +32,10 @@ import {
 interface MaterialStockPanelProps {
   materialState: MaterialStockState;
   zones: BlueprintZone[];
+  shopOrdersState: SiteShopOrdersState;
   onUpdateMaterialState: (next: MaterialStockState) => void;
+  onUpdateShopOrdersState: (next: SiteShopOrdersState) => void;
+  onVerifyOrderDelivery: (order: MaterialOrderEntry) => void;
 }
 
 function formatIstTime(date: Date): string {
@@ -46,7 +52,10 @@ function formatIstTime(date: Date): string {
 export const MaterialStockPanel: React.FC<MaterialStockPanelProps> = ({
   materialState,
   zones,
+  shopOrdersState,
   onUpdateMaterialState,
+  onUpdateShopOrdersState,
+  onVerifyOrderDelivery,
 }) => {
   // Delivery / Challan Modal state
   const [deliveryMaterial, setDeliveryMaterial] = useState<MaterialItem | null>(
@@ -448,6 +457,13 @@ export const MaterialStockPanel: React.FC<MaterialStockPanelProps> = ({
           ))}
         </div>
       </div>
+
+      {/* Nearby Material Shops & Online Ordering */}
+      <NearbyShopsSection
+        shopOrdersState={shopOrdersState}
+        onUpdateShopOrdersState={onUpdateShopOrdersState}
+        onVerifyOrderDelivery={onVerifyOrderDelivery}
+      />
 
       {/* Log Delivery (Challan) Modal */}
       {deliveryMaterial && (
